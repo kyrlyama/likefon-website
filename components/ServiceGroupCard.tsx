@@ -16,8 +16,7 @@ function priceLabel(labels: Labels, price?: number): string {
 
 // A price list, not one card per service: 27 cards would be a very long
 // scroll on a phone. Rows with dividers are easier to scan, like a menu.
-// No icon tile next to the title (NO-AI-LOOK #15): the group title already
-// says what it is, and a coloured icon in every card is template decoration.
+// No icon next to the title: the group title already says what it is.
 export function ServiceGroupCard({ group }: ServiceGroupCardProps) {
   const t = useTranslations("services");
   const labels = { inStore: t("inStore"), free: t("free") };

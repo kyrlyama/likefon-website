@@ -4,8 +4,7 @@ type BrandListProps = {
   brands: Brand[];
 };
 
-// A calm grid of brand names instead of a floating "cloud" over blurred
-// blobs (NO-AI-LOOK #7, #12). A 35–60 customer scans a grid in seconds;
+// A simple grid of brand names: a 35–60 customer scans it in seconds.
 // moving words are hard to read. When the client sends real logos, put an
 // <Image alt={brand.name}> inside each tile instead of the text.
 export function BrandList({ brands }: BrandListProps) {

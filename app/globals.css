@@ -31,13 +31,13 @@
   --text-body--line-height: 1.5rem; /* 24px */
   --text-caption: 0.75rem; /* 12px → text-caption */
 
-  /* Radius scale (NO-AI-LOOK #11): each element type has its own radius.
+  /* each element type has its own radius.
      --radius-* creates classes: rounded-tag, rounded-control, rounded-card */
   --radius-tag: 0.25rem; /* 4px: small labels */
   --radius-control: 0.75rem; /* 12px: buttons, inputs */
   --radius-card: 1rem; /* 16px: cards */
 
-  /* Shadow only for things that float above the page (NO-AI-LOOK #9):
+  /* Shadow only for things that float above the page:
      mobile menu, fixed action bar. → shadow-overlay */
   --shadow-overlay: 0 8px 24px rgb(17 24 39 / 0.12);
 }
@@ -46,7 +46,7 @@
   --font-sans: var(--font-manrope);
 }
 
-/* 3 surface levels instead of glass (NO-AI-LOOK #3, #10):
+/*  3 surface levels give hierarchy without shadows:
    1. page   → neutral-50 (body)
    2. card   → white + neutral-200 border (.surface)
    3. inset  → neutral-100 (photo backgrounds, hours box) */

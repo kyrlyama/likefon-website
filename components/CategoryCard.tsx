@@ -12,7 +12,7 @@ type CategoryCardProps = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
-// No 3D tilt, no glass, no floating photo (NO-AI-LOOK #10, #12).
+// Calm card: no 3D tilt and no floating photo.
 // The card is a white surface. Hover only changes the border color, because
 // the card is clickable. That is enough to say "you can press me".
 // No "use client" here: the parent (CategoryGrid) is already a client
@@ -86,7 +86,7 @@ export function CategoryCard({
         >
           {category.name}
         </h2>
-        {/* A plain list with dividers instead of checkmarks (NO-AI-LOOK #22):
+        {/* A plain list with dividers instead of checkmarks:
             these are product types, not "features". */}
         <ul className="divide-y divide-neutral-200 sm:columns-2 sm:gap-6 sm:divide-y-0">
           {category.items.map((item) => (
