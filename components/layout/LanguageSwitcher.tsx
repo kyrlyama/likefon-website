@@ -25,13 +25,12 @@ export function LanguageSwitcher({ size = "md" }: LanguageSwitcherProps) {
   const [current, setCurrent] = useState<Language>("en");
 
   return (
-    // rounded-full on the group AND the buttons: the same pill shape as the
-    // header and the buttons. The inner radius follows the outer one, so the
-    // white pill sits evenly inside the grey one.
+    // Segmented control: grey track (inset surface), the active language is
+    // a white segment with a border. No shadow: it does not float.
     <div
       role="group"
       aria-label="Language"
-      className="grid grid-cols-3 gap-1 rounded-full bg-neutral-900/5 p-1"
+      className="grid grid-cols-3 gap-1 rounded-control bg-neutral-100 p-1"
     >
       {languages.map((language) => {
         const isActive = language.code === current;
@@ -42,10 +41,10 @@ export function LanguageSwitcher({ size = "md" }: LanguageSwitcherProps) {
             type="button"
             aria-pressed={isActive}
             onClick={() => setCurrent(language.code)}
-            className={`rounded-full font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${sizes[size]} ${
+            className={`rounded-tag font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${sizes[size]} ${
               isActive
-                ? "bg-white text-primary-600 shadow-sm"
-                : "text-neutral-700 hover:bg-white/60 hover:text-neutral-900"
+                ? "border border-neutral-300 bg-white text-neutral-900"
+                : "border border-transparent text-neutral-700 hover:text-neutral-900"
             }`}
           >
             {language.label}

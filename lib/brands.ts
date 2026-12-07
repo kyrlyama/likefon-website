@@ -1,5 +1,5 @@
-import type { Brand } from "../types/Brand";
-import { brands } from "../data/brands";
+import type { Brand } from "@/types/brand";
+import { brands } from "@/data/brands";
 
 export async function getBrands(): Promise<Brand[]> {
   return brands;

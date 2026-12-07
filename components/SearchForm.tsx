@@ -23,12 +23,12 @@ export function SearchForm({ defaultValue = "" }: SearchFormProps) {
           type="search"
           defaultValue={defaultValue}
           placeholder="Search accessories..."
-          className="h-12 w-full rounded-xl border border-neutral-300 bg-white pr-4 pl-12 text-body text-neutral-900 placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+          className="h-12 w-full rounded-control border border-neutral-300 bg-white pr-4 pl-12 text-body text-neutral-900 placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
         />
       </div>
       <button
         type="submit"
-        className="h-12 self-center rounded-xl bg-primary-500 px-12 text-body font-semibold text-white hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+        className="h-12 self-start rounded-control border border-neutral-300 bg-white px-8 text-body font-semibold text-neutral-900 hover:border-neutral-500 active:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
       >
         Find
       </button>

@@ -11,19 +11,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-
-type HeroSlide = {
-  id: string | number;
-  image: string;
-  alt: string;
-  focus: string;
-  href: string;
-  linkLabel: string;
-  caption?: {
-    title: string;
-    subtitle: string;
-  };
-};
+import type { HeroSlide } from "@/types/hero";
 
 type HeroCarouselProps = {
   slides: HeroSlide[];
@@ -35,7 +23,8 @@ const SWIPE_PX = 50; // how far a finger must move to count as a swipe
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600";
 
-const roundButton = `glass flex size-11 items-center justify-center rounded-full text-neutral-900 hover:bg-white active:bg-primary-100 ${focusRing}`;
+// Secondary style (white + border): only Call / Directions are solid blue.
+const roundButton = `flex size-11 items-center justify-center rounded-control border border-neutral-300 bg-white text-neutral-900 hover:border-neutral-500 active:bg-primary-50 ${focusRing}`;
 
 // Reads the system setting "reduce motion" and updates if it changes.
 // useSyncExternalStore is React's tool for values that live outside React
@@ -113,7 +102,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
       onBlur={handleBlur}
     >
       <div
-        className="overflow-hidden rounded-3xl shadow-lg shadow-primary-700/10"
+        className="overflow-hidden rounded-card bg-neutral-100"
         onTouchStart={(event) => setTouchStartX(event.touches[0].clientX)}
         onTouchEnd={handleTouchEnd}
       >
@@ -151,8 +140,9 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 />
 
                 {slide.caption ? (
-                  // Store photo: a glass label with the name and a link.
-                  <div className="glass absolute bottom-3 left-3 flex items-center gap-3 rounded-2xl py-2 pr-2 pl-4 md:bottom-6 md:left-6 md:gap-6 md:py-3 md:pr-3 md:pl-5">
+                  // Store photo: a solid white label with the name and a link.
+                  // Solid (not glass): text stays readable on any photo.
+                  <div className="absolute bottom-3 left-3 flex items-center gap-3 rounded-control bg-white py-2 pr-2 pl-4 md:bottom-6 md:left-6 md:gap-6 md:py-3 md:pr-3 md:pl-5">
                     <div>
                       <p className="text-body font-bold text-neutral-900 md:text-h2">
                         {slide.caption.title}
@@ -163,12 +153,18 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                     </div>
                     <a
                       href={slide.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex h-11 items-center gap-1 rounded-full bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-700 ${focusRing}`}
+                      {...(slide.external && {
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      })}
+                      className={`inline-flex h-11 items-center gap-1 rounded-control bg-primary-500 px-4 text-sm font-semibold text-white hover:bg-primary-700 ${focusRing}`}
                     >
                       {slide.linkLabel}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                      {/* Static icon, only for links that open Google Maps
+                          in a new tab: it tells the user they leave the site. */}
+                      {slide.external && (
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      )}
                     </a>
                   </div>
                 ) : (
@@ -177,7 +173,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                   <Link
                     href={slide.href}
                     aria-label={`${slide.linkLabel}: ${slide.alt}`}
-                    className={`absolute inset-0 rounded-3xl focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-primary-600`}
+                    className={`absolute inset-0 rounded-card focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-primary-600`}
                   />
                 )}
               </div>
@@ -204,7 +200,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               >
                 <span
                   aria-hidden="true"
-                  className={`block h-2 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                  className={`block h-2 rounded-full transition-[width] duration-300 motion-reduce:transition-none ${
                     i === index ? "w-6 bg-primary-500" : "w-2 bg-neutral-900/25"
                   }`}
                 />

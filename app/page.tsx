@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container";
+import { PageHeader } from "@/components/PageHeader";
 import { SearchForm } from "@/components/SearchForm";
 import { CallStoreLink } from "@/components/CallStoreLink";
 import { HeroCarousel } from "@/components/HeroCarousel";
@@ -9,12 +10,10 @@ export default async function Home() {
 
   return (
     <Container>
-      <h1 className="mt-6 mb-2 text-h1 font-extrabold tracking-tight text-neutral-900 lg:mt-10 lg:text-[2.75rem]">
-        Phone accessories in Narva
-      </h1>
-      <p className="mb-6 text-body text-neutral-700">
-        Cases, screen protectors, chargers and repairs in two stores.
-      </p>
+      <PageHeader
+        title="Phone accessories in Narva"
+        description="Cases, screen protectors, chargers and repairs in two stores."
+      />
 
       <HeroCarousel slides={slides} />
 
@@ -22,14 +21,18 @@ export default async function Home() {
         <SearchForm />
       </div>
 
-      <section aria-labelledby="glass-heading" className="mb-10">
+      {/* A solid card, so the offer reads as one block with its action. */}
+      <section
+        aria-labelledby="glass-heading"
+        className="surface mb-10 max-w-3xl p-4 md:p-6"
+      >
         <h2
           id="glass-heading"
-          className="mb-2 text-h1 font-bold text-neutral-900"
+          className="mb-2 text-h2 font-bold text-neutral-900"
         >
           Free glass installation
         </h2>
-        <p className="mb-6 text-body text-neutral-700">
+        <p className="mb-4 text-body text-neutral-700">
           We install screen protectors in the store.
         </p>
         <CallStoreLink />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { BrandCloud } from "@/components/BrandCloud";
+import { PageHeader } from "@/components/PageHeader";
+import { BrandList } from "@/components/BrandList";
 import { CallStoreLink } from "@/components/CallStoreLink";
 import { getBrands } from "@/lib/brands";
 
@@ -13,16 +14,16 @@ export default async function BrandsPage() {
 
   return (
     <Container>
-      <h1 className="mt-6 mb-2 text-h1 font-bold text-neutral-900">Brands</h1>
-      <p className="mb-6 text-body text-neutral-700">
-        Accessory brands we sell in both stores.
-      </p>
+      <PageHeader
+        title="Brands"
+        description="Accessory brands we sell in both stores."
+      />
 
       <div className="mb-8">
-        <BrandCloud brands={brands} />
+        <BrandList brands={brands} />
       </div>
 
-      <div className="mb-10 flex flex-col items-center gap-4 text-center">
+      <div className="mb-10 flex flex-col items-start gap-4">
         <p className="text-body text-neutral-700">
           Looking for a brand that isn&apos;t here? Ask us.
         </p>

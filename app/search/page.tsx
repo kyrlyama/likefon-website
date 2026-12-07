@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { CategoryGrid } from "@/components/CategoryGrid";
+import { PageHeader } from "@/components/PageHeader";
 import { SearchForm } from "@/components/SearchForm";
 import { CallStoreLink } from "@/components/CallStoreLink";
 import { searchCategories } from "@/lib/categories";
@@ -22,7 +23,7 @@ export default function SearchPage({
 }) {
   return (
     <Container>
-      <h1 className="mt-6 mb-6 text-h1 font-bold text-neutral-900">Search</h1>
+      <PageHeader title="Search" />
       <Suspense
         fallback={<p className="text-body text-neutral-500">Searching…</p>}
       >
@@ -48,7 +49,7 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
         <CategoryGrid categories={results} />
       ) : (
         // Never a dead end: explain and offer the next step.
-        <div className="mb-10 rounded-2xl bg-white p-6 text-center">
+        <div className="surface mb-10 max-w-3xl p-6">
           <p className="mb-4 text-body text-neutral-700">
             {query
               ? `We didn't find "${query}" online, but we may have it in the store.`

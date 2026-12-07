@@ -7,13 +7,13 @@ type StoreCardProps = {
   store: Store;
 };
 
-// A big glass card: the photo on top (people recognise the store when they
-// arrive), then name, floor and hours in readable sizes, then the actions.
+// The photo on top (people recognise the store when they arrive), then
+// name, floor and hours in readable sizes, then the actions.
 // Our main audience is 35–60, so the text is body size, not caption size.
 export function StoreCard({ store }: StoreCardProps) {
   return (
-    <article className="glass flex h-full flex-col overflow-hidden rounded-3xl">
-      <div className="relative aspect-16/10 bg-white/40">
+    <article className="surface flex h-full flex-col overflow-hidden">
+      <div className="relative aspect-16/10 bg-neutral-100">
         {store.image ? (
           <Image
             src={store.image}
@@ -32,7 +32,7 @@ export function StoreCard({ store }: StoreCardProps) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-5 p-5 md:p-7">
+      <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
         <div>
           <h2 className="text-h1 font-extrabold tracking-tight text-neutral-900">
             {store.name}
@@ -43,7 +43,8 @@ export function StoreCard({ store }: StoreCardProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white/60 p-4">
+        {/* Inset surface (level 3): groups the hours without another card. */}
+        <div className="rounded-control bg-neutral-100 p-4">
           <p className="mb-2 flex items-center gap-2 text-body font-bold text-neutral-900">
             <Clock className="size-5 shrink-0" aria-hidden="true" />
             Opening hours
@@ -68,7 +69,7 @@ export function StoreCard({ store }: StoreCardProps) {
             <Phone className="size-5" aria-hidden="true" />
             Call
           </ButtonLink>
-          <ButtonLink href={store.mapUrl} variant="glass" external>
+          <ButtonLink href={store.mapUrl} variant="secondary" external>
             <MapPin className="size-5" aria-hidden="true" />
             Directions
           </ButtonLink>

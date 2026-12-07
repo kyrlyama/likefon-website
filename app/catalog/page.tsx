@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
+import { PageHeader } from "@/components/PageHeader";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { getCategories } from "@/lib/categories";
 
@@ -14,12 +15,10 @@ export default async function CatalogPage() {
 
   return (
     <Container>
-      <h1 className="mt-6 mb-2 text-h1 font-extrabold tracking-tight text-neutral-900 lg:mt-10 lg:text-[2.75rem]">
-        Catalog
-      </h1>
-      <p className="mb-6 text-body text-neutral-700">
-        Tap a category to see what we have in the store.
-      </p>
+      <PageHeader
+        title="Catalog"
+        description="Tap a category to see what we have in the store."
+      />
       <CategoryGrid categories={categories} />
     </Container>
   );

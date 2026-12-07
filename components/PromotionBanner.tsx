@@ -12,8 +12,8 @@ export function PromotionBanner({
   preload = false,
 }: PromotionBannerProps) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-      <div className="relative aspect-2/1">
+    <article className="surface overflow-hidden">
+      <div className="relative aspect-2/1 bg-neutral-100">
         <Image
           src={promotion.image}
           alt={promotion.imageAlt}

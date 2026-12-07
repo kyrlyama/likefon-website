@@ -9,7 +9,10 @@ export function Footer() {
           <ul className="mb-4 flex flex-wrap justify-end gap-4">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:underline">
+                <Link
+                  href={link.href}
+                  className="rounded-tag hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
                   {link.label}
                 </Link>
               </li>

@@ -2,9 +2,11 @@
 
 @theme {
   /* Primary */
+  --color-primary-700: #053369; /* hover */
   --color-primary-600: #054692;
   --color-primary-500: #0061d2;
   --color-primary-100: #deedff;
+  --color-primary-50: #ebf3fd; /* active */
 
   /* Semantic */
   --color-success: #10b981;
@@ -20,93 +22,49 @@
   --color-neutral-100: #f3f4f6;
   --color-neutral-50: #f9fafb;
 
-  /*Hover/Active*/
-  --color-primary-700: #053369; /* Hover */
-  --color-primary-50: #ebf3fd; /* Active */
+  /* Typography */
+  --text-display: 2.75rem; /* 44px, page h1 on laptop → text-display */
+  --text-display--line-height: 1.1;
+  --text-h1: 1.75rem; /* 28px → text-h1 */
+  --text-h2: 1.25rem; /* 20px → text-h2 */
+  --text-body: 1rem; /* 16px → text-body */
+  --text-body--line-height: 1.5rem; /* 24px */
+  --text-caption: 0.75rem; /* 12px → text-caption */
+
+  /* Radius scale (NO-AI-LOOK #11): each element type has its own radius.
+     --radius-* creates classes: rounded-tag, rounded-control, rounded-card */
+  --radius-tag: 0.25rem; /* 4px: small labels */
+  --radius-control: 0.75rem; /* 12px: buttons, inputs */
+  --radius-card: 1rem; /* 16px: cards */
+
+  /* Shadow only for things that float above the page (NO-AI-LOOK #9):
+     mobile menu, fixed action bar. → shadow-overlay */
+  --shadow-overlay: 0 8px 24px rgb(17 24 39 / 0.12);
 }
 
 @theme inline {
   --font-sans: var(--font-manrope);
 }
 
-@theme {
-  --text-h1: 1.75rem; /* 28px → class: text-h1 */
-  --text-h2: 1.25rem; /* 20px → class: text-h2 */
-  --text-body: 1rem; /* 16px → class: text-body */
-  --text-caption: 0.75rem; /* 12px → class: text-caption */
-  --text-body--line-height: 1.5rem; /* 24px */
-}
-
+/* 3 surface levels instead of glass (NO-AI-LOOK #3, #10):
+   1. page   → neutral-50 (body)
+   2. card   → white + neutral-200 border (.surface)
+   3. inset  → neutral-100 (photo backgrounds, hours box) */
 body {
-  background: var(--color-primary-50);
+  background: var(--color-primary-50); /* or primary-100 — compare both */
   color: var(--color-neutral-900);
 }
 
-/* Liquid glass background: one fixed layer behind the whole site.
-   A fixed ::before (not background-attachment: fixed) because iOS Safari
-   ignores background-attachment: fixed and the gradient would stretch
-   over the full page height. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 90% 55% at 0% 0%,
-      rgb(0 97 210 / 0.5),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 100% 15%,
-      rgb(5 70 146 / 0.5),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 100% 45% at 20% 60%,
-      rgb(0 97 210 / 0.3),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 90% 50% at 85% 85%,
-      rgb(5 51 105 / 0.3),
-      transparent 70%
-    ),
-    linear-gradient(
-      180deg,
-      var(--color-primary-50) 0%,
-      var(--color-primary-100) 50%,
-      var(--color-primary-50) 100%
-    );
+@utility surface {
+  background-color: white;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-card);
 }
 
-/* Frosted glass surface. Use on big blocks only: blur is heavy for cheap phones. */
-@utility glass {
-  background-color: rgb(255 255 255 / 0.55);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  border: 1px solid rgb(255 255 255 / 0.85);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.95),
-    0 10px 40px rgb(5 51 105 / 0.08);
-
-  /* Old browsers without blur: almost solid white, so text stays readable. */
-  @supports not (backdrop-filter: blur(1px)) {
-    background-color: rgb(255 255 255 / 0.92);
-  }
-
-  /* Users who asked their system for less transparency get solid white. */
-  @media (prefers-reduced-transparency: reduce) {
-    background-color: white;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-/* Card open/close animation (View Transitions API, see CategoryGrid) */
+/* Card open/close animation (View Transitions API, see CategoryGrid).
+   It shows WHERE the cards moved, so it helps, it is not decoration. */
 ::view-transition-group(*) {
-  animation-duration: 400ms;
+  animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
