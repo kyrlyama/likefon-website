@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import type { Promotion } from "@/types/promotion";
 import { formatDate } from "@/lib/format";
 
@@ -11,6 +12,9 @@ export function PromotionBanner({
   promotion,
   preload = false,
 }: PromotionBannerProps) {
+  const t = useTranslations("promotions");
+  const locale = useLocale();
+
   return (
     <article className="surface overflow-hidden">
       <div className="relative aspect-2/1 bg-neutral-100">
@@ -31,7 +35,7 @@ export function PromotionBanner({
           {promotion.description}
         </p>
         <p className="text-caption text-neutral-500">
-          Valid until {formatDate(promotion.validUntil)}
+          {t("validUntil", { date: formatDate(promotion.validUntil, locale) })}
         </p>
       </div>
     </article>

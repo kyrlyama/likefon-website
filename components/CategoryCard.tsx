@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { Category } from "@/types/category";
 
 type CategoryCardProps = {
@@ -21,6 +22,7 @@ export function CategoryCard({
   isOpen,
   onToggle,
 }: CategoryCardProps) {
+  const t = useTranslations("catalog");
   const panelId = `category-${category.slug}`;
 
   if (!isOpen) {
@@ -61,7 +63,7 @@ export function CategoryCard({
         type="button"
         id={`${panelId}-close`}
         onClick={onToggle}
-        aria-label={`Close ${category.name}`}
+        aria-label={t("close", { category: category.name })}
         className={`absolute top-2 right-2 z-10 flex size-11 items-center justify-center rounded-control bg-white text-neutral-900 hover:bg-neutral-100 ${focusRing}`}
       >
         <X className="size-5" aria-hidden="true" />
@@ -95,9 +97,7 @@ export function CategoryCard({
         </ul>
       </div>
 
-      <p className="mt-auto text-body text-neutral-700">
-        Not sure it fits your phone? Ask us in the store.
-      </p>
+      <p className="mt-auto text-body text-neutral-700">{t("askFit")}</p>
     </article>
   );
 }

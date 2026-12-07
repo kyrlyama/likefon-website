@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { ReactNode } from "react";
 
 type ButtonLinkProps = {
@@ -41,8 +41,8 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
 
-  // Pages of our own site ("/contacts"): next/link changes the page
-  // without a full reload. tel: and https: links stay a plain <a>.
+  // Pages of our own site ("/contacts"): the i18n Link adds the language
+  // (/ru/contacts) and changes the page without a full reload. tel: and https: links stay a plain <a>.
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={classes}>
