@@ -3,7 +3,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { FocusEvent, TouchEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -47,6 +48,7 @@ function usePrefersReducedMotion() {
 }
 
 export function HeroCarousel({ slides }: HeroCarouselProps) {
+  const t = useTranslations("hero");
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true); // the user's choice
   const [isInteracting, setIsInteracting] = useState(false); // hover/focus
@@ -94,7 +96,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Promotions and our stores"
+      aria-label={t("label")}
       className="mb-10"
       onMouseEnter={() => setIsInteracting(true)}
       onMouseLeave={() => setIsInteracting(false)}
@@ -122,7 +124,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 key={slide.id}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} of ${count}`}
+                aria-label={t("slide", { current: i + 1, total: count })}
                 // inert: hidden slides can't be focused or clicked, so Tab
                 // doesn't jump into a slide you can't see.
                 inert={!isActive}
@@ -192,7 +194,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
                 key={slide.id}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={`Show slide ${i + 1} of ${count}`}
+                aria-label={t("showSlide", { current: i + 1, total: count })}
                 aria-current={i === index ? "true" : undefined}
                 // The visible dot is small, but the button is 24×24px,
                 // so it is still easy to tap.
@@ -215,7 +217,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               <button
                 type="button"
                 onClick={() => setIsPlaying(!isPlaying)}
-                aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
+                aria-label={isPlaying ? t("pause") : t("play")}
                 className={roundButton}
               >
                 {isPlaying ? (
@@ -228,7 +230,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
             <button
               type="button"
               onClick={() => goTo(index - 1)}
-              aria-label="Previous slide"
+              aria-label={t("previous")}
               className={roundButton}
             >
               <ChevronLeft className="size-5" aria-hidden="true" />
@@ -236,7 +238,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
             <button
               type="button"
               onClick={() => goTo(index + 1)}
-              aria-label="Next slide"
+              aria-label={t("next")}
               className={roundButton}
             >
               <ChevronRight className="size-5" aria-hidden="true" />

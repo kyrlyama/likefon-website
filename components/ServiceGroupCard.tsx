@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { ServiceGroup } from "@/types/service";
 import { formatPrice } from "@/lib/format";
 
@@ -5,9 +6,11 @@ type ServiceGroupCardProps = {
   group: ServiceGroup;
 };
 
-function priceLabel(price?: number): string {
-  if (price === undefined) return "In store";
-  if (price === 0) return "Free";
+type Labels = { inStore: string; free: string };
+
+function priceLabel(labels: Labels, price?: number): string {
+  if (price === undefined) return labels.inStore;
+  if (price === 0) return labels.free;
   return formatPrice(price);
 }
 
@@ -16,6 +19,8 @@ function priceLabel(price?: number): string {
 // No icon tile next to the title (NO-AI-LOOK #15): the group title already
 // says what it is, and a coloured icon in every card is template decoration.
 export function ServiceGroupCard({ group }: ServiceGroupCardProps) {
+  const t = useTranslations("services");
+  const labels = { inStore: t("inStore"), free: t("free") };
   const headingId = `services-${group.id}`;
 
   return (
@@ -38,7 +43,7 @@ export function ServiceGroupCard({ group }: ServiceGroupCardProps) {
                 neutral-900, not blue: blue is for actions, a price is not
                 clickable. */}
             <span className="shrink-0 font-bold text-neutral-900 tabular-nums">
-              {priceLabel(service.price)}
+              {priceLabel(labels, service.price)}
             </span>
           </li>
         ))}

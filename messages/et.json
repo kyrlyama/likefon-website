@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Likefon – telefonitarvikud ja remont Narvas",
+      "description": "Telefoniümbrised, ekraanikaitsmed, laadijad ja telefoniteenused Narvas. Kaks poodi: Fama Keskus ja Astri Keskus."
+    },
+    "catalog": {
+      "title": "Kataloog – Likefon Narva",
+      "description": "Telefoniümbrised, ekraanikaitsmed, tahvelarvuti ümbrised, autohoidikud, sülearvutikotid, kõrvaklapid, laadijad ja selfiepulgad Likefoni poodides Narvas."
+    },
+    "services": {
+      "title": "Teenused ja hinnad – Likefon Narva",
+      "description": "Telefoni seadistamise, andmete ülekande, mälu puhastamise, puhastuse, tarkvaraabi ja remondi hinnad Narvas."
+    },
+    "promotions": {
+      "title": "Pakkumised – Likefon Narva",
+      "description": "Kehtivad pakkumised Likefoni poodides Narvas: Fama Keskus ja Astri Keskus."
+    },
+    "brands": {
+      "title": "Kaubamärgid – Likefon Narva",
+      "description": "Likefoni poodides Narvas müüdavad tarvikute kaubamärgid, nende hulgas Apple, Samsung, Xiaomi, Baseus ja Ugreen."
+    },
+    "contacts": {
+      "title": "Kontaktid – Likefoni poed Narvas",
+      "description": "Likefoni poodide lahtiolekuajad, telefoninumber ja teejuhised. Fama Keskus ja Astri Keskus, Narva."
+    },
+    "search": {
+      "title": "Otsing – Likefon Narva",
+      "description": "Otsi telefonitarvikuid Likefoni kataloogist."
+    }
+  },
+  "common": {
+    "callStore": "Helista poodi",
+    "call": "Helista",
+    "directions": "Teejuhised",
+    "seeOffer": "Vaata pakkumist",
+    "storesShort": "Fama Keskus ja Astri Keskus, Narva"
+  },
+  "nav": {
+    "catalog": "Kataloog",
+    "services": "Teenused",
+    "promotions": "Pakkumised",
+    "brands": "Kaubamärgid",
+    "contacts": "Kontaktid",
+    "mainLabel": "Peamenüü",
+    "footerLabel": "Jaluse menüü",
+    "mobileLabel": "Mobiilimenüü"
+  },
+  "header": {
+    "homeLabel": "Likefon, avaleht"
+  },
+  "mobileMenu": {
+    "open": "Ava menüü",
+    "close": "Sulge menüü",
+    "label": "Menüü"
+  },
+  "language": {
+    "label": "Keel"
+  },
+  "footer": {
+    "copyright": "© Like. Kõik õigused kaitstud."
+  },
+  "home": {
+    "title": "Telefonitarvikud Narvas",
+    "description": "Ümbrised, ekraanikaitsmed, laadijad ja remont kahes poes.",
+    "glassTitle": "Tasuta kaitseklaasi paigaldus",
+    "glassText": "Paigaldame ekraanikaitsmed poes."
+  },
+  "hero": {
+    "label": "Pakkumised ja meie poed",
+    "slide": "{current} / {total}",
+    "showSlide": "Näita slaidi {current} / {total}",
+    "pause": "Peata slaidiesitlus",
+    "play": "Käivita slaidiesitlus",
+    "previous": "Eelmine slaid",
+    "next": "Järgmine slaid",
+    "storeAlt": "Likefoni pood keskuses {store}"
+  },
+  "search": {
+    "title": "Otsing",
+    "searching": "Otsime…",
+    "notFound": "Me ei leidnud „{query}“ veebist, kuid see võib olla poes olemas.",
+    "empty": "Kirjutage, mida otsite.",
+    "label": "Otsi tarvikuid",
+    "placeholder": "Otsi tarvikuid...",
+    "submit": "Otsi"
+  },
+  "catalog": {
+    "title": "Kataloog",
+    "description": "Vajutage kategooriale, et näha, mis meil poes on.",
+    "close": "Sulge: {category}",
+    "askFit": "Pole kindel, kas see sobib teie telefonile? Küsige meilt poes."
+  },
+  "brands": {
+    "title": "Kaubamärgid",
+    "description": "Tarvikute kaubamärgid, mida müüme mõlemas poes.",
+    "ask": "Ei leia vajalikku kaubamärki? Küsige meilt."
+  },
+  "contacts": {
+    "title": "Kontaktid",
+    "hours": "Lahtiolekuajad",
+    "storePhoto": "{store} pood"
+  },
+  "promotions": {
+    "title": "Pakkumised",
+    "empty": "Praegu kehtivaid pakkumisi ei ole. Küsige poes, meil on sageli allahindlusi ümbristele ja kaitseklaasidele.",
+    "validUntil": "Kehtib kuni {date}"
+  },
+  "services": {
+    "title": "Teenused",
+    "description": "Meie teenuste hinnad. Ei leia vajalikku teenust? Küsige meilt poes.",
+    "inStore": "Hind poes",
+    "free": "Tasuta"
+  }
+}

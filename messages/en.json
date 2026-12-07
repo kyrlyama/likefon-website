@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Likefon – phone accessories and repairs in Narva",
+      "description": "Phone cases, screen protectors, chargers and phone services in Narva. Two stores: Fama Keskus and Astri Keskus."
+    },
+    "catalog": {
+      "title": "Catalog – Likefon Narva",
+      "description": "Phone cases, screen protectors, tablet cases, car holders, laptop bags, headphones, chargers and selfie sticks in Likefon stores in Narva."
+    },
+    "services": {
+      "title": "Services and prices – Likefon Narva",
+      "description": "Prices for phone setup, data transfer, memory cleanup, cleaning, software help and repairs in Narva."
+    },
+    "promotions": {
+      "title": "Promotions – Likefon Narva",
+      "description": "Current offers in Likefon stores in Fama Keskus and Astri Keskus, Narva."
+    },
+    "brands": {
+      "title": "Brands – Likefon Narva",
+      "description": "Accessory brands sold in Likefon stores in Narva, including Apple, Samsung, Xiaomi, Baseus and Ugreen."
+    },
+    "contacts": {
+      "title": "Contacts – Likefon stores in Narva",
+      "description": "Opening hours, phone number and directions to Likefon stores in Fama Keskus and Astri Keskus, Narva."
+    },
+    "search": {
+      "title": "Search – Likefon Narva",
+      "description": "Search phone accessories in the Likefon catalog."
+    }
+  },
+  "common": {
+    "callStore": "Call the store",
+    "call": "Call",
+    "directions": "Directions",
+    "seeOffer": "See the offer",
+    "storesShort": "Fama Keskus and Astri Keskus, Narva"
+  },
+  "nav": {
+    "catalog": "Catalog",
+    "services": "Services",
+    "promotions": "Promotions",
+    "brands": "Brands",
+    "contacts": "Contacts",
+    "mainLabel": "Main",
+    "footerLabel": "Footer",
+    "mobileLabel": "Mobile"
+  },
+  "header": {
+    "homeLabel": "Likefon, home page"
+  },
+  "mobileMenu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "label": "Menu"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "footer": {
+    "copyright": "© Like. All rights reserved."
+  },
+  "home": {
+    "title": "Phone accessories in Narva",
+    "description": "Cases, screen protectors, chargers and repairs in two stores.",
+    "glassTitle": "Free glass installation",
+    "glassText": "We install screen protectors in the store."
+  },
+  "hero": {
+    "label": "Promotions and our stores",
+    "slide": "{current} of {total}",
+    "showSlide": "Show slide {current} of {total}",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "storeAlt": "Likefon store in {store}"
+  },
+  "search": {
+    "title": "Search",
+    "searching": "Searching…",
+    "notFound": "We didn't find \"{query}\" online, but we may have it in the store.",
+    "empty": "Type what you are looking for.",
+    "label": "Search accessories",
+    "placeholder": "Search accessories...",
+    "submit": "Find"
+  },
+  "catalog": {
+    "title": "Catalog",
+    "description": "Tap a category to see what we have in the store.",
+    "close": "Close {category}",
+    "askFit": "Not sure it fits your phone? Ask us in the store."
+  },
+  "brands": {
+    "title": "Brands",
+    "description": "Accessory brands we sell in both stores.",
+    "ask": "Looking for a brand that isn't here? Ask us."
+  },
+  "contacts": {
+    "title": "Contacts",
+    "hours": "Opening hours",
+    "storePhoto": "{store} store"
+  },
+  "promotions": {
+    "title": "Promotions",
+    "empty": "No active offers right now. Ask in the store, we often have discounts on cases and glass.",
+    "validUntil": "Valid until {date}"
+  },
+  "services": {
+    "title": "Services",
+    "description": "Prices for our services. Don't see what you need? Ask us in the store.",
+    "inStore": "In store",
+    "free": "Free"
+  }
+}

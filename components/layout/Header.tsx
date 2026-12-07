@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Phone } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { MobileMenu } from "@/components/layout/MobileMenu";
@@ -14,6 +15,8 @@ const focusRing =
 // A plain solid bar with a bottom border, not a floating glass pill.
 // Solid white keeps the text readable over any content that scrolls under it.
 export function Header() {
+  const t = useTranslations();
+
   return (
     <header className="sticky top-0 z-20 bg-primary-50 pt-3 pb-2">
       <Container>
@@ -21,20 +24,20 @@ export function Header() {
           {/* aria-label: screen readers say "Likefon, home page", not "Like". */}
           <Link
             href="/"
-            aria-label="Likefon, home page"
+            aria-label={t("header.homeLabel")}
             className={`rounded-control text-h1 ${focusRing}`}
           >
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="hidden gap-1 lg:flex">
+          <nav aria-label={t("nav.mainLabel")} className="hidden gap-1 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={`rounded-control px-3 py-2 text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900 ${focusRing}`}
               >
-                {link.label}
+                {t(`nav.${link.labelKey}`)}
               </Link>
             ))}
           </nav>
@@ -44,7 +47,7 @@ export function Header() {
             <LanguageSwitcher size="sm" />
             <ButtonLink href={`tel:${STORE_PHONE}`} size="sm">
               <Phone className="size-4" aria-hidden="true" />
-              Call the store
+              {t("common.callStore")}
             </ButtonLink>
           </div>
           <MobileMenu />
