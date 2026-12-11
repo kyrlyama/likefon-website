@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+likefon-website
 
-## Getting Started
+Website for Likefon, a phone-accessories store with two shops in Narva (Fama and Astri).
+Most visitors come from Google on their phone, so the site is mainly about finding the
+store, calling it and getting directions.
 
-First, run the development server:
+Still in progress. The frontend is done and runs on mock data, the backend (Supabase) is next.
+I wrote about how it's built here: case study
 
-```bash
+<!-- ![Home page](docs/home.png) -->
+
+Running it locally
+
+Needs Node 20.9+.
+
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. It redirects to /en (or /ru, /et, depending on your browser language).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+npm run build and npm run lint work as usual.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Optional: set SITE_URL (e.g. https://example.ee) so canonical and hreflang links use the real domain.
+Without it, Vercel uses the deployment URL and local links stay relative.
 
-## Learn More
+Stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, next-intl, lucide-react.
+Font is Manrope via next/font. Hosted on Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For the backend I'm planning Supabase (Postgres, Auth, Storage) with Server Actions and Zod.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Structure
 
-## Deploy on Vercel
+app/[locale]/   pages
+components/     UI
+lib/            data functions, metadata, formatting
+data/           mock data for now
+types/          types for each content type
+i18n/           routing and request config
+messages/       en.json, ru.json, et.json
+proxy.ts        adds the language to URLs that don't have one
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Components don't import from data/ directly. Everything goes through async functions
+in lib/, so when the data moves to Supabase I only need to change lib/.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A few things worth knowing
+
+• All language settings are in i18n/routing.ts. The chosen language is saved in the
+NEXT_LOCALE cookie for a year. If there's no cookie, the browser's Accept-Language
+header decides. No IP-based detection.
+• Titles, descriptions and hreflang links for every page come from one helper, lib/metadata.ts.
+• Promotions have an end date. getActivePromotions() checks it against today's date in
+Tallinn and is cached for an hour, otherwise the date would be stuck at build time and
+old offers would stay on the page.
+• Most components are server components. "use client" is only in the mobile menu,
+language switcher, hero carousel, search form and the category cards that expand.
+• Search only looks through category names for now.
+• No tests yet. The date filter and the language proxy are first on the list.
+
+Next
+
+☐︎ Supabase tables for promotions and services
+☐︎ Row Level Security
+☐︎ Admin login, protected /admin routes
+☐︎ Server Actions + Zod, banner uploads
+☐︎ LocalBusiness JSON-LD, Google Business Profile for both shops
+☐︎ Lighthouse check, launch
+
+Made by Kristina Dunajeva.
